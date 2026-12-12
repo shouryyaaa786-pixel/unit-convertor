@@ -19,7 +19,7 @@ function App(){
     <>
   <Routes>
     <Route path="/" element={<Homepage />} />
-    <Route path="/convertor" element={<Convertor />} />
+    <Route path="/convertor/:category" element={<Convertor />} />
   </Routes>
 
 </>
