@@ -1,30 +1,30 @@
-import Category from "./category.jsx";
-import {useState}from "react";
-const Categories=[
-  "Length",
-  "Weight",
-  "Temperature",
-  "Volume",
-  "Data",
-  "Time"
-]
+// import Category from "./category.jsx";
+// import {useState}from "react";
+import{Routes,Route}from  "react-router-dom";
+
+import Homepage from "./pages/homepage.jsx";
+import Convertor from "./pages/convertor.jsx";
+// const Categories=[
+//   "Length",
+//   "Weight",
+//   "Temperature",
+//   "Volume",
+//   "Data",
+//   "Time"
+// ]
 
 
 function App(){
-  const[select,setSelect]= useState(" ");
   return(
     <>
-   {Categories.map((item)=>(
-    <button key={item} onClick={()=>setSelect(item)}>
-      {item}
-    </button>
-   ))}
+  <Routes>
+    <Route path="/" element={<Homepage />} />
+    <Route path="/convertor" element={<Convertor />} />
+  </Routes>
 
-
-   <h2>selected:{select}</h2>
-    </>
-  );
-}
+</>
+  )
+  }
 
 
 export default App;
