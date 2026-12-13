@@ -69,7 +69,7 @@ function Convertor(){
             ))}
         </select>
 
-            <h2>Result:{result} </h2>
+            <h2>Result:{result} {to} </h2>
 
             <button onClick={() => Calculation(Factors[category.toLowerCase()][from], Factors[category.toLowerCase()][to], value)}>Convert</button>
             <p>from :{from}, To:{to}</p>
