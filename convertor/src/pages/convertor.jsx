@@ -1,5 +1,5 @@
 import{useParams} from "react-router-dom";
-import{useState}from "react";
+import{useEffect, useState}from "react";
 const units={
     length:["meter","kilometer","centimeter","millimeter","micrometer","nanometer","mile","yard","foot","inch"],
     weight:["kilogram","gram","milligram","microgram","tonne","pound","ounces"],
@@ -17,7 +17,7 @@ const Factors={
     },
     weight:{ gram:1,kilogram:1000,milligram:0.001,microgram:0.000001,tonne:1000000,pound:453.592,ounces:28.3495},
 
-    volume:{liter:1,millimeter:0.001,cubicmeter:1000,cubiccentimeter:0.001,cubicfoot:28.3168,gallon:3.78541,quart:0.946353,pint:0.473176,cup:0.24},
+    volume:{liter:1,milliliter:0.001,cubicmeter:1000,cubiccentimeter:0.001,cubicfoot:28.3168,gallon:3.78541,quart:0.946353,pint:0.473176,cup:0.24},
 
     data:{bit:1,byte:8,kilobyte:8000,megabyte:8000000,gigabyte:8000000000,terrabyte:8000000000000},
 
@@ -30,51 +30,65 @@ const Factors={
 
     
 
-function Convertor(){
+function Convertor({setHistory}){
     const [result,setResult]=useState(0);
-    const[value,setValue]=useState(0);
-    const[from,setFrom]=useState("meter");
-    const[to,setTo]=useState("kilometer");           
+    const[value,setValue]=useState("");
+    const[from,setFrom]=useState("");
+    const[to,setTo]=useState("");   
+    
     const {category} = useParams();
     const currentUnits = units[category.toLowerCase()] || [];
 
+    useEffect(()=>{
+        setFrom(currentUnits[0]||"");
+        setTo(currentUnits[1]||currentUnits[0]||"");
+        setResult(0);
+    },[category]);
+
+
+    function saveHistory(result){
+        setHistory(previous=>[...previous,{id:Date.now(),category,value,from,to,result}]);
+    }
+
+    function swap(){
+        let swapped=from;
+        setFrom(to);
+        setTo(swapped);
+    }
+
 
     function temperature(){
+        let answer;
+        const v=Number(value);
 
+        if(from===to){
+            answer=v}
 
-        if(from===to)result=value;
-        else if(from==="celcius" && to==="fahrenheit"){
-            const result=(value*9/5)+32;
-            setResult(result);
-        }
-        else if(from==="celcius"&& to==="kelvin"){
-            const result=value+273.15;
-            setResult(result);
-        }
-        else if(from==="fahrenheit" && to==="kelvin"){
-            const result=((value-32)*(5/9))+273.15;
-            setResult(result);
-        }
-        else if(from==="fahrenheit" && to==="celcius"){
-            const result=(value-32)*5/9;
-            setResult(result);
-        }
-        // else if(from==="celcius"&&to==="kelvin"){
-        //     const result=value+273.15;
-        //     setResult(result);
-        // }
-        else if(from==="kelvin" && to==="celcius"){
-            const result=value-273.15;
-            setResult(result);
-        }
-    else if(from==="kelvin" && to==="fahrenheit"){
-        const result=((value-273.15)*(9/5))+32;
-        setResult(result);
-    }
+            else if(from==="celcius" && to==="fahrenheit"){
+                answer=(v*9/5)+32;
+            }
+            else if(from==="celcius" && to==="kelvin"){
+                answer=v+273.15;
+            }
+            else if(from==="fahrenheit" && to==="kelvin"){
+                answer=((v-32)*5/9)+273.15;
+            }
+            else if(from==="fahrenheit" && to==="celcius"){
+                answer=((v-32)*5/9);
+            }
+            else if(from==="kelvin" && to==="celcius"){
+                answer=v-273.15;
+            }
+            else if(from==="kelvin" && to==="fahrenheit"){
+                answer=((v-273.15)*9/5)+32;
+            }
+
+            setResult(answer);
+            saveHistory(answer);
     }
 
     function Calculation(from,to,value){
-        if(!from||!to||value===" ")return;
+        if(!from||!to||value==="")return;
 
         if(category.toLowerCase()==="temperature"){
             temperature();
@@ -85,6 +99,7 @@ function Convertor(){
         
         const result=(value*from)/to;
         setResult(result);
+        saveHistory(result);
     }}
 
 
@@ -107,6 +122,7 @@ function Convertor(){
             ))}
         </select>
         <br/>
+        <button onClick={swap}>Swap Unit</button>
         <select placeholder="to" value={to} onChange={(e) => setTo(e.target.value)}>
             {currentUnits.map((unit) => (
                 <option key={unit} value={unit}>
