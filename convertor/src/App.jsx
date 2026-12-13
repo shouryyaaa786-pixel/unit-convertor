@@ -1,6 +1,7 @@
 // import Category from "./category.jsx";
 // import {useState}from "react";
 import{Routes,Route}from  "react-router-dom";
+import{useState}from "react";
 import History from "./pages/history.jsx";
 
 import Homepage from "./pages/homepage.jsx";
@@ -24,7 +25,7 @@ function App(){
   <Routes>
     <Route path="/" element={<Homepage />} />
     <Route path="/convertor/:category" element={<Convertor  setHistory={setHistory}/>} />
-  </Routes>
+  {/* </Routes> */}
 
   <Route path="/history"
    element={<History history={history} />}

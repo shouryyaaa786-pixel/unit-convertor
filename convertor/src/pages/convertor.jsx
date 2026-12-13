@@ -5,9 +5,10 @@ const units={
     weight:["kilogram","gram","milligram","microgram","tonne","pound","ounces"],
     temperature:["celcius","fahrenheit","kelvin"],
     volume:["liter","millimeter","cubicmeter","cubiccentimeter",
-        "cubic-foot","gallon","quart","pint","cup"
+        "cubicfoot","gallon","quart","pint","cup"
     ],
-    data:["bit","byte","kilobyte","megabyte","gigabyte","terrabyte"]
+    data:["bit","byte","kilobyte","megabyte","gigabyte","terrabyte"],
+    speed:["meterpersecond","kilometerpersecond","milesperhour","knot","footpersecond"]
 }
 
 const Factors={
@@ -19,6 +20,8 @@ const Factors={
     volume:{liter:1,millimeter:0.001,cubicmeter:1000,cubiccentimeter:0.001,cubicfoot:28.3168,gallon:3.78541,quart:0.946353,pint:0.473176,cup:0.24},
 
     data:{bit:1,byte:8,kilobyte:8000,megabyte:8000000,gigabyte:8000000000,terrabyte:8000000000000},
+
+    speed:{meterpersecond:1,kilometerpersecond:1000,milesperhour:0.44704,knot:0.514444,footpersecond:0.3048},
 
     temperature:{celcius:1,fahrenheit:1,kelvin:1}
 
@@ -35,11 +38,54 @@ function Convertor(){
     const {category} = useParams();
     const currentUnits = units[category.toLowerCase()] || [];
 
-    function Calculation(from,to,value){
-        if(!from||!to||!value)return;
-        const result=(value*from)/to;
+
+    function temperature(){
+
+
+        if(from===to)result=value;
+        else if(from==="celcius" && to==="fahrenheit"){
+            const result=(value*9/5)+32;
+            setResult(result);
+        }
+        else if(from==="celcius"&& to==="kelvin"){
+            const result=value+273.15;
+            setResult(result);
+        }
+        else if(from==="fahrenheit" && to==="kelvin"){
+            const result=((value-32)*(5/9))+273.15;
+            setResult(result);
+        }
+        else if(from==="fahrenheit" && to==="celcius"){
+            const result=(value-32)*5/9;
+            setResult(result);
+        }
+        // else if(from==="celcius"&&to==="kelvin"){
+        //     const result=value+273.15;
+        //     setResult(result);
+        // }
+        else if(from==="kelvin" && to==="celcius"){
+            const result=value-273.15;
+            setResult(result);
+        }
+    else if(from==="kelvin" && to==="fahrenheit"){
+        const result=((value-273.15)*(9/5))+32;
         setResult(result);
     }
+    }
+
+    function Calculation(from,to,value){
+        if(!from||!to||value===" ")return;
+
+        if(category.toLowerCase()==="temperature"){
+            temperature();
+            return;
+        }
+        else{
+
+        
+        const result=(value*from)/to;
+        setResult(result);
+    }}
 
 
     return(
