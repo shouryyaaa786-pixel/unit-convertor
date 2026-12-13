@@ -9,6 +9,8 @@ function Homepage(){
         <button><Link to="/convertor/Data">Data</Link></button>
         <button><Link to="/convertor/speed">Speed</Link></button>
         <button><Link to="/convertor/temperature">Temperature</Link></button>
+
+        <Link to="/history">view History</Link>
         </>
     );
 }
