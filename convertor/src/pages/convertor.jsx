@@ -128,16 +128,16 @@ function Convertor({setHistory}){
 
 
     return(
-        <>
-        <h1>{category} convertor</h1>
+        <div className="main-box"> 
+        <h1 className="heading">{category} Convertor</h1>
 
-        <input type="number" placeholder="Enter value"
+        <input className="inp-box" type="number" placeholder="Enter value"
           value={value} onChange={(e)=>setValue(e.target.value)}/>
           
         <br/>
 
         {/* {console.log(value)} */}
-        <select placeholder="from" value={from} onChange={(e) => setFrom(e.target.value)}>
+        <select className="from" placeholder="from" value={from} onChange={(e) => setFrom(e.target.value)}>
         
             {currentUnits.map((unit) => (
                 <option key={unit} value={unit}>
@@ -146,8 +146,8 @@ function Convertor({setHistory}){
             ))}
         </select>
         <br/>
-        <button onClick={swap}>Swap Unit</button>
-        <select placeholder="to" value={to} onChange={(e) => setTo(e.target.value)}>
+        <button className="swap" onClick={swap}>Swap Unit</button><br/>
+        <select className="to" placeholder="to" value={to} onChange={(e) => setTo(e.target.value)}>
             {currentUnits.map((unit) => (
                 <option key={unit} value={unit}>
                     {unit}
@@ -155,14 +155,14 @@ function Convertor({setHistory}){
             ))}
         </select>
 
-            <h2>Result:{Number(result).toFixed(4)} {to}</h2>
+            <h2 className="result">Result:{Number(result).toFixed(4)} {to}</h2>
 
-            <button onClick={() => Calculation(Factors[category.toLowerCase()][from], Factors[category.toLowerCase()][to], value)}>Convert</button>
-            <p>from :{from}, To:{to}</p>
+            <button className="btn" onClick={() => Calculation(Factors[category.toLowerCase()][from], Factors[category.toLowerCase()][to], value)}>Convert</button>
+            {/* <p>from :{from}, To:{to}</p> */}
 
             {error&&<p style={{color:"Red"}}>{error}</p>}
 
-        </>
+        </div>
     );
 }
 
