@@ -1,5 +1,7 @@
 import{useParams} from "react-router-dom";
 import{useEffect, useState}from "react";
+
+import"./convertor.css";
 const units={
     length:["meter","kilometer","centimeter","millimeter","micrometer","nanometer","mile","yard","foot","inch"],
     weight:["kilogram","gram","milligram","microgram","tonne","pound","ounces"],
@@ -31,6 +33,7 @@ const Factors={
     
 
 function Convertor({setHistory}){
+    const [error,setError]=useState("");
     const [result,setResult]=useState(0);
     const[value,setValue]=useState("");
     const[from,setFrom]=useState("");
@@ -88,7 +91,28 @@ function Convertor({setHistory}){
     }
 
     function Calculation(from,to,value){
-        if(!from||!to||value==="")return;
+        if(value===""){
+            setError("Please enter a value");
+            return;
+        }
+
+        if(!from||!to){
+            setError("Please select both units");
+            return;
+        }
+
+        if(!Factors[category.toLocaleLowerCase()]){
+            setError("Invalid category");
+            return;
+        }
+        setError("");
+
+
+    
+    
+
+
+        // if(!from||!to||value==="")return;
 
         if(category.toLowerCase()==="temperature"){
             temperature();
@@ -131,10 +155,12 @@ function Convertor({setHistory}){
             ))}
         </select>
 
-            <h2>Result:{result} {to} </h2>
+            <h2>Result:{Number(result).toFixed(4)} {to}</h2>
 
             <button onClick={() => Calculation(Factors[category.toLowerCase()][from], Factors[category.toLowerCase()][to], value)}>Convert</button>
             <p>from :{from}, To:{to}</p>
+
+            {error&&<p style={{color:"Red"}}>{error}</p>}
 
         </>
     );
