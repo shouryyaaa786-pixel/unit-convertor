@@ -1,0 +1,113 @@
+.front_ui{
+    display: flex;
+    flex-direction: column;
+
+}
+
+.first{
+    display: flex;
+    flex-direction: column;
+}
+.second{
+    display: flex;
+    flex-direction: column;
+
+}
+.whole{
+    display: flex;
+    flex-direction: row;
+}
+.btn1,.btn2,.btn3,.btn4,.btn5,.btn6{
+    font-size: large;
+    width: 760px;
+    height: 200px;
+}
+.heading{
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    
+}
+.btn1{
+     background-image: url("./Resources/length.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn2{
+    background-image: url("./Resources/weight.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+
+
+}
+.btn3{
+    background-image: url("./Resources/time.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+
+
+}
+.btn4{
+    background-image: url("./Resources/data.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+
+
+}
+.btn5{
+    background-image: url("./Resources/speed.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+
+
+}
+.btn6{
+    background-image: url("./Resources/temperature.png");
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+
+
+}
