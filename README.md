@@ -14,6 +14,15 @@ The website consists of 3 separate pages:
 2. **Calculator:** Allows users to select two units, enter a value, and instantly convert it into the desired unit.
 3. **History:** Stores and displays the history of all the calculations performed by the user.
 
+
+## live demo link 
+
+https://unit-convertor-lemon.vercel.app/
+
+## github link
+https://github.com/shouryyaaa786-pixel/unit-convertor/
+
+
 ## Features
 
 - 6 different categories of unit conversion.
