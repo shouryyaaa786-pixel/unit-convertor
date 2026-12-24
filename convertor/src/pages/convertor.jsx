@@ -11,7 +11,8 @@ const units = {
     ],
     data: ["bit", "byte", "kilobyte", "megabyte", "gigabyte", "terrabyte"],
     speed: ["meterpersecond", "kilometerpersecond", "milesperhour", "knot", "footpersecond"],
-    time: ["seconds", "minutes", "hours", "microsecond", "millisecond", "day", "week", "month", "year"]
+    time: ["seconds", "minutes", "hours", "microsecond", "millisecond", "day", "week", "month", "year"],
+    baseconvertor: ["decimal", "binary", "octal", "hex",]
 }
 
 const Factors = {
@@ -27,7 +28,8 @@ const Factors = {
     speed: { meterpersecond: 1, kilometerpersecond: 1000, milesperhour: 0.44704, knot: 0.514444, footpersecond: 0.3048 },
 
     temperature: { celcius: 1, fahrenheit: 1, kelvin: 1 },
-    time: { seconds: 1, minutes: 60, hours: 3600, day: 86400, week: 604800, month: 259200, year: 31536000, millisecond: 0.001, microsecond: 0.000001 }
+    time: { seconds: 1, minutes: 60, hours: 3600, day: 86400, week: 604800, month: 259200, year: 31536000, millisecond: 0.001, microsecond: 0.000001 },
+    baseconvertor: { binary: 1, octal: 1, hex: 1, decimal: 1 }
 
 }
 
@@ -92,6 +94,39 @@ function Convertor({ setHistory }) {
         setResult(answer);
         saveHistory(answer);
     }
+    function binaryConvertor() {
+
+        let answer;
+        const v = Number(value);
+        if (from === "decimal" && to === "binary") {
+            answer = v.toString(2);
+
+        }
+        else if (from === "decimal" && to === "octal") {
+            answer = v.toString(8);
+
+        }
+
+        else if (from === "decimal" && to === "hex") {
+            answer = v.toString(16);
+
+        }
+        else if (from === "binary" && to === "decimal") {
+            answer = parseInt(value, 2);
+
+        }
+        else if (from === "octal" && to === "decimal") {
+            answer = parseInt(value, 8)
+
+        }
+        else if (from === "hex" && to === "decimal") {
+            answer = parseInt(value, 16)
+
+        }
+        setResult(answer);
+        saveHistory(answer);
+
+    }
 
     function Calculation(from, to, value) {
         if (value === "") {
@@ -121,6 +156,11 @@ function Convertor({ setHistory }) {
             temperature();
             return;
         }
+
+        else if (category.toLowerCase() === "baseconvertor") {
+            binaryConvertor();
+            return;
+        }
         else {
 
 
@@ -131,8 +171,12 @@ function Convertor({ setHistory }) {
     }
 
 
+
+
+
     return (
         <div className="main-box">
+            
             <h1 className="heading">{category} Convertor</h1>
 
             <input className="inp-box" type="number" placeholder="Enter value"
@@ -151,6 +195,8 @@ function Convertor({ setHistory }) {
             </select>
             <br />
             <button className="swap" onClick={swap}>Swap Unit</button><br />
+            {console.log("Category:", category)}
+            {console.log("Current Units:", currentUnits)}
             <select className="to" placeholder="to" value={to} onChange={(e) => setTo(e.target.value)}>
                 {currentUnits.map((unit) => (
                     <option key={unit} value={unit}>
@@ -165,6 +211,7 @@ function Convertor({ setHistory }) {
             {/* <p>from :{from}, To:{to}</p> */}
 
             {error && <p style={{ color: "Red" }}>{error}</p>}
+
 
         </div>
     );

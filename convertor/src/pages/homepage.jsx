@@ -21,6 +21,7 @@ function Homepage() {
                     <button ><Link to="/convertor/Data" className="btn4"></Link></button>
                     <button ><Link to="/convertor/speed" className="btn5"></Link></button>
                     <button ><Link to="/convertor/temperature" className="btn6"></Link></button>
+                     <button ><Link to="/convertor/baseconvertor" className="btn7">Base Convertor</Link></button>
                 </div>
             </div>
 
