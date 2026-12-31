@@ -7,7 +7,13 @@ A Unit Converter website built using React as a part of my React learning and pr
 
 
 
-![alt text](<homepage.png>) ![alt text](<history.png>) ![alt text](<calculator.png>)
+![alt text](<homepage.png>) ![homepage]
+
+(<history.png>) ![history]
+
+(<calculator.png>)
+
+
 The website consists of 3 separate pages:
 
 1. **Homepage:** Displays 6 different categories from which users can choose what they want to convert.
